@@ -1,0 +1,19 @@
+# macOS
+.DS_Store
+
+# Xcode — the project is generated from project.yml via XcodeGen
+*.xcodeproj
+xcuserdata/
+DerivedData/
+build/
+*.xcuserstate
+*.xcscmblueprint
+
+# Swift Package Manager
+.swiftpm/
+.build/
+
+# CoreML training artifacts (not checked in)
+*.mlmodel
+*.mlpackage
+TrainingData/
