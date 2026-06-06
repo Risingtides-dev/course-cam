@@ -95,7 +95,7 @@ enum MockData {
 
     static let highlights: [Highlight] = [
         Highlight(title: "Birdie on 6", duration: 32, symbol: "flag.fill"),
-        Highlight(title: "Long Drive", duration: 28, symbol: "figure.golf.circle"),
+        Highlight(title: "Long Drive", duration: 28, symbol: "figure.golf"),
         Highlight(title: "Clutch Putt", duration: 21, symbol: "scope"),
     ]
 

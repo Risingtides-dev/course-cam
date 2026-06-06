@@ -40,7 +40,7 @@ struct PaywallView: View {
                 Spacer()
 
                 VStack(spacing: 10) {
-                    PrimaryButton(title: "Start \(Brand.proTrialDays)-Day Free Trial")
+                    PrimaryButton(title: "Start \(Brand.proTrialDays)-Day Free Trial") { dismiss() }
                     HStack(spacing: 4) {
                         Text(Brand.proPriceMonthly).fontWeight(.semibold).foregroundStyle(Theme.textPrimary)
                         Text(Brand.proPriceCadence).foregroundStyle(Theme.textSecondary)
