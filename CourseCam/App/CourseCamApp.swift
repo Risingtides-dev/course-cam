@@ -3,9 +3,12 @@ import UIKit
 
 @main
 struct CourseCamApp: App {
+    @StateObject private var store = RoundStore()
+
     var body: some Scene {
         WindowGroup {
             RootTabView()
+                .environmentObject(store)
                 .preferredColorScheme(.dark)
                 .tint(Theme.accent)
         }

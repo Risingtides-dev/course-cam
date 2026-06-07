@@ -5,8 +5,11 @@ import Combine
 struct CaptureFlowView: View {
     enum Phase { case recording, processing, complete }
 
+    @ObservedObject var store: RoundStore
     @Environment(\.dismiss) private var dismiss
     @State private var phase: Phase = .recording
+    @State private var savedRound = MockData.pinehurst   // the round just "played"
+    @State private var didSave = false
 
     var body: some View {
         Group {
@@ -14,9 +17,12 @@ struct CaptureFlowView: View {
             case .recording:
                 RecordView(onFinish: { phase = .processing }, onClose: { dismiss() })
             case .processing:
-                ProcessingView(onComplete: { phase = .complete })
+                ProcessingView(onComplete: {
+                    if !didSave { store.add(savedRound); didSave = true }
+                    phase = .complete
+                })
             case .complete:
-                RoundCompleteView(round: MockData.pinehurst,
+                RoundCompleteView(round: savedRound,
                                   highlights: MockData.highlights,
                                   onClose: { dismiss() })
             }

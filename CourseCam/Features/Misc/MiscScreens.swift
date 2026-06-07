@@ -3,13 +3,19 @@ import SwiftUI
 // MARK: - Rounds tab
 
 struct RoundsView: View {
-    private var rounds: [Round] { [MockData.pinehurst] + MockData.recentRounds }
+    @EnvironmentObject private var store: RoundStore
 
     var body: some View {
         NavigationStack {
             ScrollView {
                 VStack(spacing: 12) {
-                    ForEach(rounds) { RecentRoundCard(round: $0) }
+                    if store.rounds.isEmpty {
+                        ContentUnavailableView("No Rounds Yet",
+                                               systemImage: "flag.fill",
+                                               description: Text("Tap Start New Round to record your first."))
+                            .padding(.top, 80)
+                    }
+                    ForEach(store.rounds) { RecentRoundCard(round: $0) }
                 }
                 .padding()
             }

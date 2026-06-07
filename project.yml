@@ -30,3 +30,28 @@ targets:
         INFOPLIST_KEY_NSMicrophoneUsageDescription: "CourseCam listens for the ball-strike sound to detect each shot."
         INFOPLIST_KEY_NSLocationWhenInUseUsageDescription: "CourseCam pins each shot on the course to calculate yardages."
         INFOPLIST_KEY_NSMotionUsageDescription: "CourseCam uses motion to tell when the phone is mounted on a tripod versus handheld."
+
+  CourseCamTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - Tests
+    dependencies:
+      - target: CourseCam
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: com.risingtides.coursecam.tests
+        SWIFT_VERSION: "5.9"
+
+schemes:
+  CourseCam:
+    build:
+      targets:
+        CourseCam: all
+        CourseCamTests: [test]
+    test:
+      targets:
+        - CourseCamTests
+    run:
+      config: Debug

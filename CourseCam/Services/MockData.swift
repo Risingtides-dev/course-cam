@@ -75,6 +75,9 @@ enum MockData {
         makeRound(course: "Local Municipal", courseId: "local-muni", date: date(2024, 4, 20), over: 17),
     ]
 
+    /// Seeded into the RoundStore on first launch so the library isn't empty.
+    static var seedLibrary: [Round] { recentRounds }
+
     // MARK: The finished round shown on Round Complete
 
     /// Pinehurst No. 2 — 82 (+10), with a deliberate birdie on hole 6 so

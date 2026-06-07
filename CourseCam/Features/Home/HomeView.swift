@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct HomeView: View {
+    @EnvironmentObject private var store: RoundStore
     @State private var showCapture = false
 
     var body: some View {
@@ -22,7 +23,7 @@ struct HomeView: View {
                         .foregroundStyle(Theme.textSecondary)
                 }
             }
-            .fullScreenCover(isPresented: $showCapture) { CaptureFlowView() }
+            .fullScreenCover(isPresented: $showCapture) { CaptureFlowView(store: store) }
         }
     }
 
@@ -50,7 +51,7 @@ struct HomeView: View {
     private var recentSection: some View {
         VStack(spacing: 12) {
             SectionHeader(title: "Recent Rounds", actionTitle: "View All")
-            ForEach(MockData.recentRounds) { round in
+            ForEach(Array(store.recent.prefix(3))) { round in
                 RecentRoundCard(round: round)
             }
         }
@@ -106,5 +107,7 @@ struct GoProCard: View {
 }
 
 #Preview {
-    RootTabView().preferredColorScheme(.dark)
+    RootTabView()
+        .environmentObject(RoundStore())
+        .preferredColorScheme(.dark)
 }
