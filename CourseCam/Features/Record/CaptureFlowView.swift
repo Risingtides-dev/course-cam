@@ -3,22 +3,35 @@ import Combine
 
 /// Drives the capture → processing → complete journey as one full-screen flow.
 struct CaptureFlowView: View {
-    enum Phase { case recording, processing, complete }
+    enum Phase { case selectingCourse, recording, processing, complete }
 
     @ObservedObject var store: RoundStore
     @Environment(\.dismiss) private var dismiss
-    @State private var phase: Phase = .recording
+    @State private var phase: Phase = .selectingCourse
+    @State private var courseName: String?
     @State private var savedRound = MockData.pinehurst   // the round just "played"
     @State private var didSave = false
 
     var body: some View {
         Group {
             switch phase {
+            case .selectingCourse:
+                CourseSearchView(
+                    onSelect: { course in
+                        courseName = course.name
+                        phase = .recording
+                    },
+                    onCancel: { dismiss() }
+                )
             case .recording:
                 RecordView(onFinish: { phase = .processing }, onClose: { dismiss() })
             case .processing:
                 ProcessingView(onComplete: {
-                    if !didSave { store.add(savedRound); didSave = true }
+                    if !didSave {
+                        if let courseName { savedRound.courseName = courseName }
+                        store.add(savedRound)
+                        didSave = true
+                    }
                     phase = .complete
                 })
             case .complete:

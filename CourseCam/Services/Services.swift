@@ -7,25 +7,11 @@ import Foundation
 // app run now. The TODOs mark exactly where the heavy lifting lands.
 
 // MARK: Course data
-
-/// Hole geometry + yardages from a course-map vendor.
-/// TODO: back with OpenGolfAPI (free/ODbL) for the prototype, then a paid
-/// vendor for coverage + hole illustrations (Maps4Golf graphics, Golfbert
-/// point-in-polygon for "which hole / on the green").
-protocol CourseDataService {
-    func course(named name: String) async throws -> Round?
-    /// Yards from a point to the pin on a given hole.
-    func distanceToPin(from point: GeoPoint, hole: Int) async throws -> Int
-}
-
-struct MockCourseDataService: CourseDataService {
-    func course(named name: String) async throws -> Round? {
-        MockData.recentRounds.first { $0.courseName == name }
-    }
-    func distanceToPin(from point: GeoPoint, hole: Int) async throws -> Int {
-        MockData.liveYardsToPin
-    }
-}
+//
+// Now a real implementation — see `CourseCatalog` / `OpenGolfAPIClient.swift`
+// (live, keyless OpenGolfAPI) for course identity + scorecard, and
+// `CourseGeometry.swift` for distance-to-pin and point-in-polygon. Per-hole
+// green/tee coordinates come from OSM in a later pass.
 
 // MARK: Location (GPS-as-sensor)
 
