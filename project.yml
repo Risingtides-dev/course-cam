@@ -1,0 +1,57 @@
+# XcodeGen spec — run `xcodegen generate` to produce CourseCam.xcodeproj.
+# The .xcodeproj is intentionally git-ignored and regenerated from this file,
+# so the source of truth stays diff-friendly.
+name: CourseCam
+options:
+  bundleIdPrefix: com.risingtides.coursecam
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+
+targets:
+  CourseCam:
+    type: application
+    platform: iOS
+    sources:
+      - CourseCam
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: com.risingtides.coursecam
+        MARKETING_VERSION: "0.1.0"
+        CURRENT_PROJECT_VERSION: 1
+        TARGETED_DEVICE_FAMILY: 1
+        SWIFT_VERSION: "5.9"
+        INFOPLIST_KEY_CFBundleDisplayName: CourseCam
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
+        INFOPLIST_KEY_NSCameraUsageDescription: "CourseCam records your shots to build your round vlog."
+        INFOPLIST_KEY_NSMicrophoneUsageDescription: "CourseCam listens for the ball-strike sound to detect each shot."
+        INFOPLIST_KEY_NSLocationWhenInUseUsageDescription: "CourseCam pins each shot on the course to calculate yardages."
+        INFOPLIST_KEY_NSMotionUsageDescription: "CourseCam uses motion to tell when the phone is mounted on a tripod versus handheld."
+
+  CourseCamTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - Tests
+    dependencies:
+      - target: CourseCam
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: com.risingtides.coursecam.tests
+        SWIFT_VERSION: "5.9"
+
+schemes:
+  CourseCam:
+    build:
+      targets:
+        CourseCam: all
+        CourseCamTests: [test]
+    test:
+      targets:
+        - CourseCamTests
+    run:
+      config: Debug
